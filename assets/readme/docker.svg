@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <rect x="1" y="1" width="22" height="22" rx="6" fill="#FCE8EB"/>
-  <g fill="none" stroke="#C8102E" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="127" height="36" viewBox="0 0 127 36" role="img" aria-labelledby="title">
+  <title id="title">Docker Hub</title>
+  <rect x=".5" y=".5" width="126" height="35" rx="8" fill="#F7F9FC" stroke="#B8C5D6"/>
+  <g transform="translate(9 6)" fill="none" stroke="#A80F2A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
     <path d="m12 5.5 6 3.25v6.5L12 18.5l-6-3.25v-6.5l6-3.25Zm0 13V12M6 8.75l6 3.25 6-3.25"/>
   </g>
+  <text x="38" y="23.1" fill="#112447" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">Docker Hub</text>
 </svg>

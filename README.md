@@ -1,39 +1,29 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/radpro-horizontal-dark.svg">
-    <img src="assets/brand/radpro-horizontal-light.svg" width="340" height="87" alt="RADPRO">
+    <source media="(max-width: 600px)" srcset="assets/brand/radpro-readme-cover-compact.webp">
+    <img src="assets/brand/radpro-readme-cover.webp" alt="RADPRO — RADIUS and billing for MikroTik ISPs" width="1400">
   </picture>
 </h1>
 
-<p align="center"><strong>RADIUS, accounting, and billing for MikroTik ISPs</strong></p>
-
 <p align="center">
-  <a href="#quick-start"><img src="assets/readme/quick-start.svg" width="19" height="19" alt=""> <strong>Quick start</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/ansiabdo/radpro/releases"><img src="assets/readme/releases.svg" width="19" height="19" alt=""> <strong>GitHub Releases</strong></a>
-  &nbsp;·&nbsp;
-  <a href="https://hub.docker.com/r/ansiabdo/radpro"><img src="assets/readme/docker.svg" width="19" height="19" alt=""> <strong>Docker Hub</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#support-and-official-links"><img src="assets/readme/support.svg" width="19" height="19" alt=""> <strong>Support</strong></a>
+  <a href="#quick-start"><img src="assets/readme/quick-start.svg" width="127" height="36" alt="Quick Start"></a>
+  &nbsp;
+  <a href="https://github.com/ansiabdo/radpro/releases"><img src="assets/readme/releases.svg" width="111" height="36" alt="Releases"></a>
+  &nbsp;
+  <a href="https://hub.docker.com/r/ansiabdo/radpro"><img src="assets/readme/docker.svg" width="127" height="36" alt="Docker Hub"></a>
+  &nbsp;
+  <a href="#support-and-official-links"><img src="assets/readme/support.svg" width="106" height="36" alt="Support"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ansiabdo/radpro/releases/tag/v6.1.1"><strong>Latest release · v6.1.1</strong></a>
+  <a href="https://github.com/ansiabdo/radpro/releases/tag/v6.1.1"><strong>RADPRO v6.1.1</strong></a>
   &nbsp;·&nbsp;
   <code>linux/amd64</code> <code>linux/arm64</code>
   &nbsp;·&nbsp;
-  <a href="https://github.com/ansiabdo/radpro/releases/download/v6.1.1/release-manifest.json">Signed releases</a>
+  <a href="https://github.com/ansiabdo/radpro/releases/download/v6.1.1/release-manifest.json">Signed release manifest</a>
 </p>
 
 Manage PPPoE and Hotspot users, prepaid cards, plans, quotas, and live sessions from one web console. RADPRO uses FreeRADIUS for authentication and accounting, provides company-scoped administration, and supports SSTP and L2TP/IPsec tunnels for router connectivity.
-
-## What’s included
-
-- **RADIUS and accounting.** Authenticate MikroTik PPPoE and Hotspot users, enforce plan quotas, and track active sessions and usage.
-- **Hotspot cards.** Manage card groups, export them as CSV or TXT, and disconnect individual live sessions. Enable Hotspot MAC Protection per router, starting in **Log Only** if you want to review suspicious logins before enforcing a policy.
-- **Router management.** Review Router User Manager imports before applying them. Use SSTP to connect RouterOS 6 and 7 routers that share a public IP address, or use L2TP/IPsec where it fits your network.
-- **Administration and messaging.** Manage companies and operator access. Optional services provide notifications, Telegram, and a WhatsApp QR bridge.
-- **Container services.** The base stack includes the Web/API, background worker, RADPRO RADIUS service, FreeRADIUS, and PostgreSQL. The separate SSTP Compose file adds the SSTP controller. Additional services are available in the published Compose assets. [v6.1.1 release assets](https://github.com/ansiabdo/radpro/releases/expanded_assets/v6.1.1)
 
 ## System requirements
 
@@ -52,6 +42,9 @@ Manage PPPoE and Hotspot users, prepaid cards, plans, quotas, and live sessions 
 | L2TP/IPsec | UDP **500** and **4500** to the IPsec endpoint. Allow L2TP on UDP **1701** through IPsec. |
 
 ## Quick start
+
+> [!IMPORTANT]
+> RADPRO v6.1.1 is for fresh installations. If you already run RADPRO, check the [signed upgrade guidance](#upgrading-and-rollback) before choosing an install option.
 
 ### Option A — Docker Compose (recommended)
 
@@ -110,6 +103,14 @@ curl -fsS http://127.0.0.1:8000/health/radius
 ```
 
 Confirm a test login and accounting update from a MikroTik router. If you enabled SSTP, also confirm that the router reconnects with certificate verification enabled.
+
+## What’s included
+
+- **RADIUS and accounting.** Authenticate MikroTik PPPoE and Hotspot users, enforce plan quotas, and track active sessions and usage.
+- **Hotspot cards.** Manage card groups, export them as CSV or TXT, and disconnect individual live sessions. Enable Hotspot MAC Protection per router, starting in **Log Only** if you want to review suspicious logins before enforcing a policy.
+- **Router management.** Review Router User Manager imports before applying them. Use SSTP to connect RouterOS 6 and 7 routers that share a public IP address, or use L2TP/IPsec where it fits your network.
+- **Administration and messaging.** Manage companies and operator access. Optional services provide notifications, Telegram, and a WhatsApp QR bridge.
+- **Container services.** The base stack includes the Web/API, background worker, RADPRO RADIUS service, FreeRADIUS, and PostgreSQL. The separate SSTP Compose file adds the SSTP controller. Additional services are available in the published Compose assets. [v6.1.1 release assets](https://github.com/ansiabdo/radpro/releases/expanded_assets/v6.1.1)
 
 ## Upgrading and rollback
 
