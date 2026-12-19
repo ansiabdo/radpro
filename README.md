@@ -1,10 +1,31 @@
-# RADPRO
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/radpro-horizontal-dark.svg">
+    <img src="assets/brand/radpro-horizontal-light.svg" width="340" height="87" alt="RADPRO">
+  </picture>
+</h1>
 
-**RADIUS, accounting, and billing for MikroTik ISPs.** Manage PPPoE and Hotspot users, prepaid cards, plans, quotas, and live sessions from one web console. RADPRO uses FreeRADIUS for authentication and accounting, provides company-scoped administration, and supports SSTP and L2TP/IPsec tunnels for router connectivity.
+<p align="center"><strong>RADIUS, accounting, and billing for MikroTik ISPs</strong></p>
 
-[**Latest release · v6.1.1**](https://github.com/ansiabdo/radpro/releases/tag/v6.1.1) · **Docker platforms** `linux/amd64` `linux/arm64` · [**Signed releases**](https://github.com/ansiabdo/radpro/releases/download/v6.1.1/release-manifest.json)
+<p align="center">
+  <a href="#quick-start"><img src="assets/readme/quick-start.svg" width="19" height="19" alt=""> <strong>Quick start</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/ansiabdo/radpro/releases"><img src="assets/readme/releases.svg" width="19" height="19" alt=""> <strong>GitHub Releases</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://hub.docker.com/r/ansiabdo/radpro"><img src="assets/readme/docker.svg" width="19" height="19" alt=""> <strong>Docker Hub</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#support-and-official-links"><img src="assets/readme/support.svg" width="19" height="19" alt=""> <strong>Support</strong></a>
+</p>
 
-[GitHub Releases](https://github.com/ansiabdo/radpro/releases) · [Docker Hub](https://hub.docker.com/r/ansiabdo/radpro)
+<p align="center">
+  <a href="https://github.com/ansiabdo/radpro/releases/tag/v6.1.1"><strong>Latest release · v6.1.1</strong></a>
+  &nbsp;·&nbsp;
+  <code>linux/amd64</code> <code>linux/arm64</code>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/ansiabdo/radpro/releases/download/v6.1.1/release-manifest.json">Signed releases</a>
+</p>
+
+Manage PPPoE and Hotspot users, prepaid cards, plans, quotas, and live sessions from one web console. RADPRO uses FreeRADIUS for authentication and accounting, provides company-scoped administration, and supports SSTP and L2TP/IPsec tunnels for router connectivity.
 
 ## What’s included
 
