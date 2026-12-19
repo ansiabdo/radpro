@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+<p align="center"><strong>English</strong> · <a href="./README.ar.md" lang="ar" dir="rtl">العربية</a></p>
+
 <p align="center">
   <a href="#quick-start"><img src="assets/readme/quick-start.svg" width="127" height="36" alt="Quick Start"></a>
   &nbsp;
