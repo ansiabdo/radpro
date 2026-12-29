@@ -18,11 +18,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ansiabdo/radpro/releases/tag/v6.2.5"><strong>RADPRO v6.2.5</strong></a>
+  <a href="https://github.com/ansiabdo/radpro/releases/tag/v6.2.6"><strong>RADPRO v6.2.6</strong></a>
   &nbsp;·&nbsp;
   <code>linux/amd64</code> <code>linux/arm64</code>
   &nbsp;·&nbsp;
-  <a href="https://dl.yemed.net/releases/download/v6.2.5/release-manifest.json">Signed release manifest</a>
+  <a href="https://dl.yemed.net/releases/download/v6.2.6/release-manifest.json">Signed release manifest</a>
 </p>
 
 Manage PPPoE and Hotspot users, prepaid cards, plans, quotas, and live sessions from one web console. RADPRO uses FreeRADIUS for authentication and accounting, provides company-scoped administration, and supports SSTP and L2TP/IPsec tunnels for router connectivity.
@@ -61,9 +61,9 @@ Use Ubuntu or Debian on AMD64 or ARM64 with Bash, curl, sudo and sha256sum. Run 
   set -eu
   work=$(mktemp -d)
   cd "$work"
-  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.5/SHA256SUMS' -o SHA256SUMS
-  printf '%s  SHA256SUMS\n' '3dbd2cd32d8dc02423b55cff5211107526b43e937f0d9c21a916d71b83318c0b' | sha256sum -c -
-  curl -fsSL 'https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-install.sh' -o radpro-install.sh
+  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.6/SHA256SUMS' -o SHA256SUMS
+  printf '%s  SHA256SUMS\n' 'eb66c5acc0d8c790b77ea9669c1543576e3c522f0d24972490900092f2221458' | sha256sum -c -
+  curl -fsSL 'https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-install.sh' -o radpro-install.sh
   grep -E '^[0-9a-f]{64}  radpro-install\.sh$' SHA256SUMS | sha256sum -c -
   sudo bash ./radpro-install.sh
 )
@@ -75,16 +75,16 @@ To deploy from the release files directly, use `managed-compose.yml` for the sta
 (
   set -euo pipefail
   umask 077
-  mkdir "$HOME/radpro-6.2.5"
-  cd "$HOME/radpro-6.2.5"
+  mkdir "$HOME/radpro-6.2.6"
+  cd "$HOME/radpro-6.2.6"
 
-  release=https://dl.yemed.net/releases/download/v6.2.5
+  release=https://dl.yemed.net/releases/download/v6.2.6
   compose=managed-compose.yml
   # To deploy with SSTP, change the line above to: compose=sstp-compose.yml
 
   curl -fsSL "$release/$compose" -o "$compose"
-  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.5/SHA256SUMS' -o SHA256SUMS
-  printf '%s  SHA256SUMS\n' '3dbd2cd32d8dc02423b55cff5211107526b43e937f0d9c21a916d71b83318c0b' | sha256sum -c -
+  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.6/SHA256SUMS' -o SHA256SUMS
+  printf '%s  SHA256SUMS\n' 'eb66c5acc0d8c790b77ea9669c1543576e3c522f0d24972490900092f2221458' | sha256sum -c -
   awk -v name="$compose" '$2 == name' SHA256SUMS | sha256sum -c -
 
   password=$(openssl rand -hex 32)
@@ -109,14 +109,14 @@ On a fresh AMD64 host, download the archive from GitHub and its checksums from Y
   umask 077
   work=$(mktemp -d)
   cd "$work"
-  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.5/SHA256SUMS' -o SHA256SUMS
-  printf '%s  SHA256SUMS\n' '3dbd2cd32d8dc02423b55cff5211107526b43e937f0d9c21a916d71b83318c0b' | sha256sum -c -
-  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.5/radpro-6.2.5.tar.gz.sha256' -o radpro-6.2.5.tar.gz.sha256
-  grep -F '  radpro-6.2.5.tar.gz.sha256' SHA256SUMS | sha256sum -c -
-  curl -fsSL 'https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-6.2.5.tar.gz' -o radpro-6.2.5.tar.gz
-  sha256sum -c radpro-6.2.5.tar.gz.sha256
-  tar -xzf radpro-6.2.5.tar.gz
-  sudo bash radpro-6.2.5/install.sh
+  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.6/SHA256SUMS' -o SHA256SUMS
+  printf '%s  SHA256SUMS\n' 'eb66c5acc0d8c790b77ea9669c1543576e3c522f0d24972490900092f2221458' | sha256sum -c -
+  curl -fsSL 'https://dl.yemed.net/releases/download/v6.2.6/radpro-6.2.6.tar.gz.sha256' -o radpro-6.2.6.tar.gz.sha256
+  grep -F '  radpro-6.2.6.tar.gz.sha256' SHA256SUMS | sha256sum -c -
+  curl -fsSL 'https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-6.2.6.tar.gz' -o radpro-6.2.6.tar.gz
+  sha256sum -c radpro-6.2.6.tar.gz.sha256
+  tar -xzf radpro-6.2.6.tar.gz
+  sudo bash radpro-6.2.6/install.sh
 )
 ```
 
@@ -130,11 +130,11 @@ Use Windows 10 or 11 Pro, Enterprise or Education with hardware virtualization a
     $dir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
     $list = Join-Path $dir.FullName 'SHA256SUMS'
     $file = Join-Path $dir.FullName 'radpro-install-windows.ps1'
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://dl.yemed.net/releases/download/v6.2.5/SHA256SUMS' -OutFile $list
-    if ((Get-FileHash $list -Algorithm SHA256).Hash -ne '3dbd2cd32d8dc02423b55cff5211107526b43e937f0d9c21a916d71b83318c0b') { throw 'Unexpected SHA256SUMS' }
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://dl.yemed.net/releases/download/v6.2.6/SHA256SUMS' -OutFile $list
+    if ((Get-FileHash $list -Algorithm SHA256).Hash -ne 'eb66c5acc0d8c790b77ea9669c1543576e3c522f0d24972490900092f2221458') { throw 'Unexpected SHA256SUMS' }
     $line = @(Get-Content $list | Where-Object { $_ -cmatch '^[0-9a-f]{64}  radpro-install-windows\.ps1$' })
     if ($line.Count -ne 1) { throw 'Missing or duplicate installer hash' }
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-install-windows.ps1' -OutFile $file
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-install-windows.ps1' -OutFile $file
     if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $line[0].Substring(0,64)) { throw 'Installer hash mismatch' }
     & $file
 }
@@ -146,7 +146,7 @@ Use Windows 10 or 11 Pro, Enterprise or Education with hardware virtualization a
 2. Register the MikroTik router in RADPRO. Configure the same private RADIUS secret on both ends. Use the Linux host or Windows VM address. Allow UDP 1812 for authentication and UDP 1813 for accounting only from authorized routers.
 3. Create a plan and a test user. Confirm authentication, session visibility and usage updates before moving customers. If accounting is missing, check the router source address, firewall and shared secret.
 
-Once services are up, run both checks on the RADPRO host. `/health` should report version `6.2.5` and status `ok`. `/health/radius` should return `ok`. For Windows, run them inside the Ubuntu VM. Adjust the port if you changed it.
+Once services are up, run both checks on the RADPRO host. `/health` should report version `6.2.6` and status `ok`. `/health/radius` should return `ok`. For Windows, run them inside the Ubuntu VM. Adjust the port if you changed it.
 
 ```bash
 curl -fsS http://127.0.0.1:8000/health
@@ -161,21 +161,23 @@ Confirm a test login and accounting update from a MikroTik router. If you enable
 - **Hotspot cards.** Manage card groups, export them as CSV or TXT, and disconnect individual live sessions. Enable Hotspot MAC Protection per router, starting in **Log Only** if you want to review suspicious logins before enforcing a policy.
 - **Router management.** Review Router User Manager imports before applying them. Use SSTP to connect RouterOS 6 and 7 routers that share a public IP address, or use L2TP/IPsec where it fits your network.
 - **Administration and messaging.** Manage companies and operator access. Optional services provide notifications, Telegram, and a WhatsApp QR bridge.
-- **Container services.** The base stack includes the Web/API, background worker, RADPRO RADIUS service, FreeRADIUS, and PostgreSQL. The separate SSTP Compose file adds the SSTP controller. Additional services are available in the published Compose assets. [v6.2.5 release assets](https://github.com/ansiabdo/radpro/releases/expanded_assets/v6.2.5)
+- **Container services.** The base stack includes the Web/API, background worker, RADPRO RADIUS service, FreeRADIUS, and PostgreSQL. The separate SSTP Compose file adds the SSTP controller. Additional services are available in the published Compose assets. [v6.2.6 release assets](https://github.com/ansiabdo/radpro/releases/expanded_assets/v6.2.6)
 
 ## Upgrading and rollback
 
 1. **Back up first.** Verify that you can restore the database backup. Keep the matching RADPRO version, configuration, credentials, persistent volumes, and VPN state.
-2. **Check the signed upgrade path.** Use the built-in updater. The signed step from v6.2.4 to v6.2.5 specifies v6.2.4 for fallback. Follow each offered step from older versions. Keep your current deployment in service until a signed path covers your installed version and deployment profile. Apply that path in a maintenance window, then verify API health, RADIUS authentication and accounting, and any SSTP tunnels. [Signed upgrade path](https://dl.yemed.net/releases/download/v6.2.5/upgrade-path.json)
+2. **Check the signed upgrade path.** Use the built-in updater. The signed upgrade from v6.2.5 to v6.2.6 requires no new database migrations and specifies v6.2.5 for fallback. Follow each offered step from older versions. Keep your current deployment in service until a signed path covers your installed version and deployment profile. Apply that path in a maintenance window, then verify API health, RADIUS authentication and accounting, and any SSTP tunnels. [Signed upgrade path](https://dl.yemed.net/releases/download/v6.2.6/upgrade-path.json)
 3. **Restore if needed.** Pause traffic and stop processes that write to the database. Preserve or reconcile writes made after cutover. Restore the pre-upgrade database, previous RADPRO runtime, and matching configuration and volumes together. Repeat the service checks before reopening traffic.
 
 ## Release verification and security
 
-Official RADPRO releases use cryptographically signed release metadata. The signed manifest records asset hashes and container image digests. Use the published SHA-256 checksums to confirm that your downloads match the release, as shown in the install commands above. [SHA256SUMS](https://dl.yemed.net/releases/download/v6.2.5/SHA256SUMS) · [Signed release manifest](https://dl.yemed.net/releases/download/v6.2.5/release-manifest.json)
+Official RADPRO releases use cryptographically signed release metadata. The signed manifest records asset hashes and container image digests. Use the published SHA-256 checksums to confirm that your downloads match the release, as shown in the install commands above. [SHA256SUMS](https://dl.yemed.net/releases/download/v6.2.6/SHA256SUMS) · [Signed release manifest](https://dl.yemed.net/releases/download/v6.2.6/release-manifest.json)
 
-## Downloads for v6.2.5
+Starting with v6.2.6, supported updaters can also fetch files for the same version from the RADPRO download site if GitHub is unavailable. They verify the files against signed release metadata.
 
-[Release notes](https://dl.yemed.net/releases/download/v6.2.5/6.2.5.md) · [Image tags](https://hub.docker.com/r/ansiabdo/radpro/tags)
+## Downloads for v6.2.6
+
+[Release notes](https://dl.yemed.net/releases/download/v6.2.6/6.2.6.md) · [Image tags](https://hub.docker.com/r/ansiabdo/radpro/tags)
 
 The version pin applies to initial installation. Review automatic update settings after setup. If no supported path appears, contact Yemed.
 
@@ -183,12 +185,12 @@ Use files from one version throughout. For manual deployments, keep each Compose
 
 | Purpose | Files |
 |---|---|
-| Installers | [radpro-install.sh](https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-install.sh) · [radpro-install-windows.ps1](https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-install-windows.ps1) |
-| Native archive | [radpro-6.2.5.tar.gz](https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-6.2.5.tar.gz) · [radpro-6.2.5.tar.gz.sha256](https://dl.yemed.net/releases/download/v6.2.5/radpro-6.2.5.tar.gz.sha256) |
-| Docker | [docker-compose.yml](https://github.com/ansiabdo/radpro/releases/download/v6.2.5/docker-compose.yml) · [host-updater.sh](https://github.com/ansiabdo/radpro/releases/download/v6.2.5/host-updater.sh) |
-| Alternate filenames | [radpro-docker-compose.yml](https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-docker-compose.yml) · [radpro-host-updater.sh](https://github.com/ansiabdo/radpro/releases/download/v6.2.5/radpro-host-updater.sh) |
-| Verification | [SHA256SUMS](https://dl.yemed.net/releases/download/v6.2.5/SHA256SUMS) · [release-manifest.json](https://dl.yemed.net/releases/download/v6.2.5/release-manifest.json) · [upgrade-path.json](https://dl.yemed.net/releases/download/v6.2.5/upgrade-path.json) |
-| Additional profiles | [managed-compose.yml](https://dl.yemed.net/releases/download/v6.2.5/managed-compose.yml) · [full-compose.yml](https://dl.yemed.net/releases/download/v6.2.5/full-compose.yml) · [sstp-compose.yml](https://dl.yemed.net/releases/download/v6.2.5/sstp-compose.yml) · [radpro-docker-compose.mikrotik.yml](https://dl.yemed.net/releases/download/v6.2.5/radpro-docker-compose.mikrotik.yml) |
+| Installers | [radpro-install.sh](https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-install.sh) · [radpro-install-windows.ps1](https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-install-windows.ps1) |
+| Native archive | [radpro-6.2.6.tar.gz](https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-6.2.6.tar.gz) · [radpro-6.2.6.tar.gz.sha256](https://dl.yemed.net/releases/download/v6.2.6/radpro-6.2.6.tar.gz.sha256) |
+| Docker | [docker-compose.yml](https://github.com/ansiabdo/radpro/releases/download/v6.2.6/docker-compose.yml) · [host-updater.sh](https://github.com/ansiabdo/radpro/releases/download/v6.2.6/host-updater.sh) |
+| Alternate filenames | [radpro-docker-compose.yml](https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-docker-compose.yml) · [radpro-host-updater.sh](https://github.com/ansiabdo/radpro/releases/download/v6.2.6/radpro-host-updater.sh) |
+| Verification | [SHA256SUMS](https://dl.yemed.net/releases/download/v6.2.6/SHA256SUMS) · [release-manifest.json](https://dl.yemed.net/releases/download/v6.2.6/release-manifest.json) · [upgrade-path.json](https://dl.yemed.net/releases/download/v6.2.6/upgrade-path.json) |
+| Additional profiles | [managed-compose.yml](https://dl.yemed.net/releases/download/v6.2.6/managed-compose.yml) · [full-compose.yml](https://dl.yemed.net/releases/download/v6.2.6/full-compose.yml) · [sstp-compose.yml](https://dl.yemed.net/releases/download/v6.2.6/sstp-compose.yml) · [radpro-docker-compose.mikrotik.yml](https://dl.yemed.net/releases/download/v6.2.6/radpro-docker-compose.mikrotik.yml) |
 
 ## Support and official links
 
